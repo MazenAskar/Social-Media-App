@@ -1,0 +1,241 @@
+.phonebook-container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-white);
+  min-height: 100vh;
+}
+
+.phonebook-header {
+  background: var(--background-white);
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.phonebook-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.phonebook-menu-btn {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-green);
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.phonebook-menu-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.phonebook-menu-btn svg {
+  color: white;
+  width: 18px;
+  height: 18px;
+}
+
+.phonebook-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.phonebook-search-btn {
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.phonebook-search-btn:hover {
+  background-color: var(--background-light);
+}
+
+.phonebook-search-btn svg {
+  color: var(--text-primary);
+  width: 20px;
+  height: 20px;
+}
+
+.phonebook-filters {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.phonebook-filter {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+  min-width: fit-content;
+}
+
+.phonebook-filter.active {
+  color: var(--primary-green);
+}
+
+.phonebook-filter.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--primary-green);
+  border-radius: 1px;
+}
+
+.phonebook-content {
+  padding: 0;
+}
+
+.phonebook-section {
+  margin-bottom: 24px;
+}
+
+.phonebook-section-header {
+  background-color: var(--background-light);
+  padding: 8px 20px;
+  margin-bottom: 8px;
+}
+
+.phonebook-section-letter {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.phonebook-contacts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.phonebook-contact {
+  background: var(--background-white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+}
+
+.phonebook-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--primary-green);
+}
+
+.phonebook-contact-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-green);
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.phonebook-contact-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phonebook-contact-username {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state svg {
+  margin-bottom: 20px;
+  opacity: 0.5;
+  color: var(--text-light);
+}
+
+.empty-state h3 {
+  color: var(--text-primary);
+  font-size: 20px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.empty-state p {
+  font-size: 16px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .phonebook-header {
+    padding: 16px;
+  }
+
+  .phonebook-contacts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  .phonebook-contact {
+    padding: 12px;
+  }
+
+  .phonebook-contact-avatar {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+  }
+
+  .phonebook-contact-name {
+    font-size: 14px;
+  }
+
+  .phonebook-contact-username {
+    font-size: 12px;
+  }
+}
